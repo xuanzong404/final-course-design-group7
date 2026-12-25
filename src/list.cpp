@@ -1,4 +1,8 @@
 #include "item.h"
+#include <iostream>
+using namespace std;
+
+
 //初始化成空表
 void initList(ItemList &list) {
     list.head = nullptr;
@@ -27,7 +31,7 @@ ItemNode *findById(const ItemList &list, const std::string &id) {
     return nullptr;
 }
 
-//
+//在链表尾部增加一条物品记录
 bool insertTail(ItemList &list, const Item &item) {
     //判断是否重复输入
     if (findById(list, item.id) != nullptr) {
@@ -50,4 +54,21 @@ bool insertTail(ItemList &list, const Item &item) {
     list.size++;
 
     return true;
+}
+
+//把所有物品输出到屏幕
+void printList(const ItemList& list) {
+    if (isEmpty(list)) {
+        cout << "暂无物品记录" << endl;
+        return;
+    }
+    ItemNode *cur = list.head;
+    while (cur != nullptr) {
+        cout << cur->data.id << "  "
+          << cur->data.name << "  "
+          << cur->data.price << "  "
+          << cur->data.stock << endl;
+        cur = cur->next;
+    }
+
 }
