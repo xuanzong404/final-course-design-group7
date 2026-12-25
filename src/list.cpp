@@ -72,3 +72,27 @@ void printList(const ItemList& list) {
     }
 
 }
+
+//在链表中找到编号为 id 的结点，把它从链表中删除，并释放它在内存中占用的空间。
+bool deleteById(ItemList& list, const std::string& id) {
+    ItemNode *cur = list.head;
+    ItemNode *prev = nullptr;
+
+    while (cur != nullptr && cur->data.id != id) {
+        prev = cur;
+        cur = cur->next;
+    }
+
+    //没找到节点
+    if (cur == nullptr)  return false;
+
+    //找到节点
+    if (prev == nullptr) {
+        list.head = cur->next;
+    }else {
+        prev->next = cur->next;
+    }
+    delete cur;
+    list.size--;
+    return true;
+}
