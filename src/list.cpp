@@ -1,20 +1,23 @@
 #include "item.h"
-
-void initList(ItemList& list) {
+//初始化成空表
+void initList(ItemList &list) {
     list.head = nullptr;
     list.size = 0;
 }
 
-bool isEmpty(const ItemList& list) {
+//判断链表是否为空
+bool isEmpty(const ItemList &list) {
     return list.head == nullptr;
 }
 
-int getSize(const ItemList& list) {
+//返回目前有多少条记录
+int getSize(const ItemList &list) {
     return list.size;
 }
 
-ItemNode* findById(const ItemList& list, const std::string& id) {
-    ItemNode* cur = list.head;
+//按照物品的编号找到对应的节点
+ItemNode *findById(const ItemList &list, const std::string &id) {
+    ItemNode *cur = list.head;
     while (cur != nullptr) {
         if (cur->data.id == id) {
             return cur;
@@ -22,4 +25,29 @@ ItemNode* findById(const ItemList& list, const std::string& id) {
         cur = cur->next;
     }
     return nullptr;
+}
+
+//
+bool insertTail(ItemList &list, const Item &item) {
+    //判断是否重复输入
+    if (findById(list, item.id) != nullptr) {
+        return false;
+    }
+
+    ItemNode *node = new ItemNode;
+    node->data = item;
+    node->next = nullptr;
+
+    if (list.head == nullptr) {
+        list.head = node;
+    } else {
+        ItemNode *last = list.head;
+        while (last->next != nullptr) {
+            last = last->next;
+        }
+        last->next = node;
+    }
+    list.size++;
+
+    return true;
 }
