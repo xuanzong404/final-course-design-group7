@@ -96,3 +96,16 @@ bool deleteById(ItemList& list, const std::string& id) {
     list.size--;
     return true;
 }
+
+//按编号 id 找到链表里的物品，并用 updated 中保存的新信息替换它。
+//修改成功返回 true，找不到或不允许修改时返回 false。
+bool modifyById(ItemList& list, const std::string& id, const Item& updated) {
+    if (updated.id != id) return false;
+
+    ItemNode * target = findById(list, id);
+    if (target == nullptr) return false;
+
+    target->data = updated;
+    return true;
+}
+
