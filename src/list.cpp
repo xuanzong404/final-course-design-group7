@@ -109,3 +109,14 @@ bool modifyById(ItemList& list, const std::string& id, const Item& updated) {
     return true;
 }
 
+//程序退出前或重新加载数据前，把链表中所有用 new 创建的结点逐个 delete，避免内存泄漏。
+void destroyList(ItemList& list) {
+    ItemNode* cur = list.head;
+    while (cur != nullptr) {
+        ItemNode* next = cur->next;
+        delete cur;
+        cur = next;
+    }
+    list.head = nullptr;
+    list.size = 0;
+}
