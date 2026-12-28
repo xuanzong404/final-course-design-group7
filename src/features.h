@@ -23,3 +23,11 @@ std::vector<ItemNode*> searchByCategory(
 void printSearchResults(
     const std::vector<ItemNode*>& results
 );
+
+// 按价格排序
+// ascending = true：升序
+// ascending = false：降序
+void sortByPrice(ItemList& list, bool ascending);
+
+// 数量与金额统计
+void printStatistics(const ItemList& list);
