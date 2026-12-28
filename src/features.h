@@ -4,6 +4,9 @@
 #include <string>
 #include <vector>
 
+// 按编号查询
+void queryById(const ItemList& list, const std::string& id);
+
 // 按名称模糊查询
 std::vector<ItemNode*> searchByName(
     const ItemList& list,
