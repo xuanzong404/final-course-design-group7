@@ -1,6 +1,23 @@
 #include "features.h"
 #include <iostream>
 
+// 按编号查询
+void queryById(const ItemList& list, const std::string& id) {
+    ItemNode* node = findById(list, id);
+
+    if (node == nullptr) {
+        std::cout << "未找到" << std::endl;
+        return;
+    }
+
+    std::cout << "编号：" << node->data.id << std::endl;
+    std::cout << "名称：" << node->data.name << std::endl;
+    std::cout << "类别：" << node->data.category << std::endl;
+    std::cout << "价格：" << node->data.price << std::endl;
+    std::cout << "库存：" << node->data.stock << std::endl;
+}
+
+
 // 按名称模糊查询
 std::vector<ItemNode*> searchByName(
     const ItemList& list,
@@ -52,9 +69,11 @@ void printSearchResults(
     }
 
     for (const ItemNode* node : results) {
-        std::cout << node->data.id << " "
-                  << node->data.name << " "
-                  << node->data.price << " "
-                  << node->data.stock << std::endl;
+        std::cout << "编号：" << node->data.id << std::endl;
+        std::cout << "名称：" << node->data.name << std::endl;
+        std::cout << "类别：" << node->data.category << std::endl;
+        std::cout << "价格：" << node->data.price << std::endl;
+        std::cout << "库存：" << node->data.stock << std::endl;
+        std::cout << "------------------------" << std::endl;
     }
 }
