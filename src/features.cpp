@@ -17,7 +17,6 @@ void queryById(const ItemList& list, const std::string& id) {
     std::cout << "库存：" << node->data.stock << std::endl;
 }
 
-
 // 按名称模糊查询
 std::vector<ItemNode*> searchByName(
     const ItemList& list,
@@ -26,13 +25,10 @@ std::vector<ItemNode*> searchByName(
     std::vector<ItemNode*> results;
 
     ItemNode* current = list.head;
-
     while (current != nullptr) {
-        // 如果名称中包含关键字，就加入结果
         if (current->data.name.find(keyword) != std::string::npos) {
             results.push_back(current);
         }
-
         current = current->next;
     }
 
@@ -47,12 +43,10 @@ std::vector<ItemNode*> searchByCategory(
     std::vector<ItemNode*> results;
 
     ItemNode* current = list.head;
-
     while (current != nullptr) {
         if (current->data.category == category) {
             results.push_back(current);
         }
-
         current = current->next;
     }
 
@@ -79,9 +73,9 @@ void printSearchResults(
 }
 
 // 按价格升序或降序排序
-// ascending = true：升序
-// ascending = false：降序
+// 直接交换结点中的 Item 数据，不改变 next 和 size
 void sortByPrice(ItemList& list, bool ascending) {
+    // 空表或只有一个结点时无需排序
     if (list.head == nullptr || list.head->next == nullptr) {
         return;
     }
@@ -97,8 +91,10 @@ void sortByPrice(ItemList& list, bool ascending) {
             bool needSwap = false;
 
             if (ascending) {
+                // 升序：前面的价格大于后面的价格时交换
                 needSwap = current->data.price > current->next->data.price;
             } else {
+                // 降序：前面的价格小于后面的价格时交换
                 needSwap = current->data.price < current->next->data.price;
             }
 
@@ -119,6 +115,7 @@ void printStatistics(const ItemList& list) {
     int itemCount = 0;
     int totalStock = 0;
     double totalValue = 0.0;
+    double priceSum = 0.0;
 
     int bookCount = 0;
     int stationeryCount = 0;
@@ -133,6 +130,7 @@ void printStatistics(const ItemList& list) {
         itemCount++;
         totalStock += current->data.stock;
         totalValue += current->data.price * current->data.stock;
+        priceSum += current->data.price;
 
         if (current->data.category == "图书") {
             bookCount++;
@@ -155,6 +153,14 @@ void printStatistics(const ItemList& list) {
     std::cout << "物品总数：" << itemCount << std::endl;
     std::cout << "库存总量：" << totalStock << std::endl;
     std::cout << "库存总价值：" << totalValue << std::endl;
+
+    // 空表时不能除以 0
+    if (itemCount > 0) {
+        std::cout << "平均价格：" << priceSum / itemCount << std::endl;
+    } else {
+        std::cout << "平均价格：0" << std::endl;
+    }
+
     std::cout << "图书数量：" << bookCount << std::endl;
     std::cout << "文具数量：" << stationeryCount << std::endl;
     std::cout << "数码数量：" << digitalCount << std::endl;
