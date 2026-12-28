@@ -119,7 +119,6 @@ void printStatistics(const ItemList& list) {
     int itemCount = 0;
     int totalStock = 0;
     double totalValue = 0.0;
-    double priceSum = 0.0;
 
     int bookCount = 0;
     int stationeryCount = 0;
@@ -134,7 +133,6 @@ void printStatistics(const ItemList& list) {
         itemCount++;
         totalStock += current->data.stock;
         totalValue += current->data.price * current->data.stock;
-        priceSum += current->data.price;
 
         if (current->data.category == "图书") {
             bookCount++;
@@ -157,13 +155,6 @@ void printStatistics(const ItemList& list) {
     std::cout << "物品总数：" << itemCount << std::endl;
     std::cout << "库存总量：" << totalStock << std::endl;
     std::cout << "库存总价值：" << totalValue << std::endl;
-
-    if (itemCount > 0) {
-        std::cout << "平均价格：" << priceSum / itemCount << std::endl;
-    } else {
-        std::cout << "平均价格：0" << std::endl;
-    }
-
     std::cout << "图书数量：" << bookCount << std::endl;
     std::cout << "文具数量：" << stationeryCount << std::endl;
     std::cout << "数码数量：" << digitalCount << std::endl;
