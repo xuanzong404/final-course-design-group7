@@ -3,6 +3,7 @@
 #include "alert.h"
 #include "file.h"
 
+#include <windows.h>
 #include <iostream>
 #include <string>
 #include <limits>
@@ -192,6 +193,8 @@ void printMenu() {
 }
 
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     ItemList list;
     initList(list);
 
