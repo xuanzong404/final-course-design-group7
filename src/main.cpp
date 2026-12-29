@@ -1,6 +1,7 @@
 #include "item.h"
 #include "features.h"
 #include "alert.h"
+#include "file.h"
 
 #include <iostream>
 #include <string>
@@ -18,13 +19,13 @@ bool isValidId(const string& id) {
 }
 
 bool isValidCategory(const string& c) {
-    return c == "Í¼Êé" || c == "ÎÄ¾ß" || c == "ÊıÂë" ||
-           c == "Éú»îÓÃÆ·" || c == "ÔË¶¯Æ÷²Ä" || c == "ÆäËû";
+    return c == "å›¾ä¹¦" || c == "æ–‡å…·" || c == "æ•°ç " ||
+           c == "ç”Ÿæ´»ç”¨å“" || c == "è¿åŠ¨å™¨æ" || c == "å…¶ä»–";
 }
 
 bool isValidCondition(const string& c) {
-    return c == "È«ĞÂ" || c == "¾Å³ÉĞÂ" || c == "°Ë³ÉĞÂ" ||
-           c == "Æß³ÉĞÂ" || c == "ÆäËû";
+    return c == "å…¨æ–°" || c == "ä¹æˆæ–°" || c == "å…«æˆæ–°" ||
+           c == "ä¸ƒæˆæ–°" || c == "å…¶ä»–";
 }
 
 bool isLeapYear(int y) {
@@ -86,7 +87,7 @@ int readIntMin(const string& prompt, int minVal) {
         size_t b = s.find_first_not_of(" \t");
         size_t e = s.find_last_not_of(" \t");
         if (b == string::npos) {
-            cout << "ÊäÈë²»ÄÜÎª¿Õ£¬ÇëÖØÊÔ¡£\n";
+            cout << "è¾“å…¥ä¸èƒ½ä¸ºç©ºï¼Œè¯·é‡è¯•ã€‚\n";
             continue;
         }
         s = s.substr(b, e - b + 1);
@@ -94,16 +95,16 @@ int readIntMin(const string& prompt, int minVal) {
             size_t pos = 0;
             int val = stoi(s, &pos);
             if (pos != s.size()) {
-                cout << "ÇëÊäÈëºÏ·¨ÕûÊı¡£\n";
+                cout << "è¯·è¾“å…¥åˆæ³•æ•´æ•°ã€‚\n";
                 continue;
             }
             if (val < minVal) {
-                cout << "ÊıÖµ²»ÄÜĞ¡ÓÚ " << minVal << "£¬ÇëÖØÊÔ¡£\n";
+                cout << "æ•°å€¼ä¸èƒ½å°äº " << minVal << "ï¼Œè¯·é‡è¯•ã€‚\n";
                 continue;
             }
             return val;
         } catch (...) {
-            cout << "ÇëÊäÈëºÏ·¨ÕûÊı¡£\n";
+            cout << "è¯·è¾“å…¥åˆæ³•æ•´æ•°ã€‚\n";
         }
     }
 }
@@ -114,75 +115,80 @@ Item readItemFields(bool isModify, const string& fixedId = "") {
         it.id = fixedId;
     } else {
         while (true) {
-            cout << "ÎïÆ·±àºÅ£¨×ÖÄ¸/Êı×Ö/Á¬×Ö·û£©: ";
+            cout << "ç‰©å“ç¼–å·ï¼ˆå­—æ¯/æ•°å­—/è¿å­—ç¬¦ï¼‰: ";
             getline(cin, it.id);
             if (isValidId(it.id)) break;
-            cout << "±àºÅ·Ç·¨£¬ÇëÖØÊÔ¡£\n";
+            cout << "ç¼–å·éæ³•ï¼Œè¯·é‡è¯•ã€‚\n";
         }
     }
 
     while (true) {
-        cout << "Ãû³Æ: ";
+        cout << "åç§°: ";
         getline(cin, it.name);
         if (!it.name.empty()) break;
-        cout << "Ãû³Æ²»ÄÜÎª¿Õ¡£\n";
+        cout << "åç§°ä¸èƒ½ä¸ºç©ºã€‚\n";
     }
 
     while (true) {
-        cout << "Àà±ğ£¨Í¼Êé/ÎÄ¾ß/ÊıÂë/Éú»îÓÃÆ·/ÔË¶¯Æ÷²Ä/ÆäËû£©: ";
+        cout << "ç±»åˆ«ï¼ˆå›¾ä¹¦/æ–‡å…·/æ•°ç /ç”Ÿæ´»ç”¨å“/è¿åŠ¨å™¨æ/å…¶ä»–ï¼‰: ";
         getline(cin, it.category);
         if (isValidCategory(it.category)) break;
-        cout << "Àà±ğ·Ç·¨£¬ÇëÖØÊÔ¡£\n";
+        cout << "ç±»åˆ«éæ³•ï¼Œè¯·é‡è¯•ã€‚\n";
     }
 
     while (true) {
-        cout << "¼Û¸ñ£¨>=0£¬×î¶àÁ½Î»Ğ¡Êı£©: ";
+        cout << "ä»·æ ¼ï¼ˆ>=0ï¼Œæœ€å¤šä¸¤ä½å°æ•°ï¼‰: ";
         string p;
         getline(cin, p);
         if (hasValidPriceFormat(p, it.price)) break;
-        cout << "¼Û¸ñ·Ç·¨£¬ÇëÖØÊÔ¡£\n";
+        cout << "ä»·æ ¼éæ³•ï¼Œè¯·é‡è¯•ã€‚\n";
     }
 
-    it.stock = readIntMin("¿â´æ£¨>=0£©: ", 0);
+    it.stock = readIntMin("åº“å­˜ï¼ˆ>=0ï¼‰: ", 0);
 
     while (true) {
-        cout << "³ÉÉ«£¨È«ĞÂ/¾Å³ÉĞÂ/°Ë³ÉĞÂ/Æß³ÉĞÂ/ÆäËû£©: ";
+        cout << "æˆè‰²ï¼ˆå…¨æ–°/ä¹æˆæ–°/å…«æˆæ–°/ä¸ƒæˆæ–°/å…¶ä»–ï¼‰: ";
         getline(cin, it.condition);
         if (isValidCondition(it.condition)) break;
-        cout << "³ÉÉ«·Ç·¨£¬ÇëÖØÊÔ¡£\n";
+        cout << "æˆè‰²éæ³•ï¼Œè¯·é‡è¯•ã€‚\n";
     }
 
     while (true) {
-        cout << "ÉÏ¼ÜÈÕÆÚ£¨YYYY-MM-DD£©: ";
+        cout << "ä¸Šæ¶æ—¥æœŸï¼ˆYYYY-MM-DDï¼‰: ";
         getline(cin, it.listedDate);
         if (isValidDate(it.listedDate)) break;
-        cout << "ÈÕÆÚ·Ç·¨£¬ÇëÖØÊÔ¡£\n";
+        cout << "æ—¥æœŸéæ³•ï¼Œè¯·é‡è¯•ã€‚\n";
     }
 
-    it.warningValue = readIntMin("Ô¤¾¯Öµ£¨ÕıÕûÊı£©: ", 1);
+    it.warningValue = readIntMin("é¢„è­¦å€¼ï¼ˆæ­£æ•´æ•°ï¼‰: ", 1);
 
     while (true) {
-        cout << "±¸×¢£¨¿ÉÎª¿Õ£¬²»¿Éº¬¶ººÅ/»»ĞĞ£©: ";
+        cout << "å¤‡æ³¨ï¼ˆå¯ä¸ºç©ºï¼Œä¸å¯å«é€—å·/æ¢è¡Œï¼‰: ";
         getline(cin, it.remark);
         if (isValidRemark(it.remark)) break;
-        cout << "±¸×¢º¬·Ç·¨×Ö·û£¬ÇëÖØÊÔ¡£\n";
+        cout << "å¤‡æ³¨å«éæ³•å­—ç¬¦ï¼Œè¯·é‡è¯•ã€‚\n";
     }
 
     return it;
 }
 
 void printMenu() {
-    cout << "\n===== Ğ£Ô°ÏĞÖÃÎïÆ·¹ÜÀíÏµÍ³ =====\n"
-         << "1. ÏÔÊ¾È«²¿ÎïÆ·\n"
-         << "2. Ôö¼ÓÎïÆ·\n"
-         << "3. É¾³ıÎïÆ·\n"
-         << "4. ĞŞ¸ÄÎïÆ·\n"
-         << "5. °´Ãû³Æ²éÑ¯\n"
-         << "6. °´Àà±ğ²éÑ¯\n"
-         << "7. ¿â´æÔ¤¾¯ÏÔÊ¾\n"
-         << "8. µ¼³ö²¹»õÇåµ¥\n"
-         << "0. ÍË³ö\n"
-         << "ÇëÑ¡Ôñ: ";
+    cout << "\n===== æ ¡å›­é—²ç½®ç‰©å“ç®¡ç†ç³»ç»Ÿ =====\n"
+         << "1. æ˜¾ç¤ºå…¨éƒ¨ç‰©å“\n"
+         << "2. å¢åŠ ç‰©å“\n"
+         << "3. åˆ é™¤ç‰©å“\n"
+         << "4. ä¿®æ”¹ç‰©å“\n"
+         << "5. æŒ‰åç§°æŸ¥è¯¢\n"
+         << "6. æŒ‰ç±»åˆ«æŸ¥è¯¢\n"
+         << "7. åº“å­˜é¢„è­¦æ˜¾ç¤º\n"
+         << "8. å¯¼å‡ºè¡¥è´§æ¸…å•\n"
+         << "9. åŠ è½½æ•°æ®æ–‡ä»¶\n"
+         << "10. æŒ‰ç¼–å·æŸ¥è¯¢\n"
+         << "11. æŒ‰ä»·æ ¼æ’åº\n"
+         << "12. ç»Ÿè®¡\n"
+         << "13. ä¿å­˜æ•°æ®\n"
+         << "0. é€€å‡º\n"
+         << "è¯·é€‰æ‹©: ";
 }
 
 int main() {
@@ -201,35 +207,35 @@ int main() {
         } else if (line == "2") {
             Item it = readItemFields(false);
             if (insertTail(list, it)) {
-                cout << "Ôö¼Ó³É¹¦¡£\n";
+                cout << "å¢åŠ æˆåŠŸã€‚\n";
             } else {
-                cout << "Ôö¼ÓÊ§°Ü£º±àºÅÖØ¸´»òÄÚ´æ²»×ã¡£\n";
+                cout << "å¢åŠ å¤±è´¥ï¼šç¼–å·é‡å¤æˆ–å†…å­˜ä¸è¶³ã€‚\n";
             }
         } else if (line == "3") {
-            cout << "ÇëÊäÈëÒªÉ¾³ıµÄ±àºÅ: ";
+            cout << "è¯·è¾“å…¥è¦åˆ é™¤çš„ç¼–å·: ";
             string id;
             getline(cin, id);
-            if (deleteById(list, id)) cout << "É¾³ı³É¹¦¡£\n";
-            else cout << "É¾³ıÊ§°Ü£ºÎ´ÕÒµ½¸Ã±àºÅ¡£\n";
+            if (deleteById(list, id)) cout << "åˆ é™¤æˆåŠŸã€‚\n";
+            else cout << "åˆ é™¤å¤±è´¥ï¼šæœªæ‰¾åˆ°è¯¥ç¼–å·ã€‚\n";
         } else if (line == "4") {
-            cout << "ÇëÊäÈëÒªĞŞ¸ÄµÄ±àºÅ: ";
+            cout << "è¯·è¾“å…¥è¦ä¿®æ”¹çš„ç¼–å·: ";
             string id;
             getline(cin, id);
             if (findById(list, id) == nullptr) {
-                cout << "ĞŞ¸ÄÊ§°Ü£ºÎ´ÕÒµ½¸Ã±àºÅ¡£\n";
+                cout << "ä¿®æ”¹å¤±è´¥ï¼šæœªæ‰¾åˆ°è¯¥ç¼–å·ã€‚\n";
             } else {
                 Item updated = readItemFields(true, id);
-                if (modifyById(list, id, updated)) cout << "ĞŞ¸Ä³É¹¦¡£\n";
-                else cout << "ĞŞ¸ÄÊ§°Ü¡£\n";
+                if (modifyById(list, id, updated)) cout << "ä¿®æ”¹æˆåŠŸã€‚\n";
+                else cout << "ä¿®æ”¹å¤±è´¥ã€‚\n";
             }
         } else if (line == "5") {
-            cout << "ÇëÊäÈëÃû³Æ¹Ø¼ü×Ö: ";
+            cout << "è¯·è¾“å…¥åç§°å…³é”®å­—: ";
             string kw;
             getline(cin, kw);
             auto res = searchByName(list, kw);
             printSearchResults(res);
         } else if (line == "6") {
-            cout << "ÇëÊäÈëÀà±ğ: ";
+            cout << "è¯·è¾“å…¥ç±»åˆ«: ";
             string cat;
             getline(cin, cat);
             auto res = searchByCategory(list, cat);
@@ -237,17 +243,50 @@ int main() {
         } else if (line == "7") {
             showLowStockAlerts(list);
         } else if (line == "8") {
-            cout << "ÇëÊäÈëµ¼³öÎÄ¼şÂ·¾¶£¨Èç tests/low_stock_export.csv£©: ";
+            cout << "è¯·è¾“å…¥å¯¼å‡ºæ–‡ä»¶è·¯å¾„ï¼ˆå¦‚ tests/low_stock_export.csvï¼‰: ";
             string path;
             getline(cin, path);
-            if (exportLowStockAlerts(list, path)) cout << "µ¼³ö³É¹¦¡£\n";
-            else cout << "µ¼³öÊ§°Ü£ºÎŞ·¨Ğ´ÈëÎÄ¼ş¡£\n";
-        } else {
-            cout << "ÎŞĞ§Ñ¡Ôñ£¬ÇëÊäÈë 0-8 µÄÊı×Ö¡£\n";
+            if (exportLowStockAlerts(list, path)) cout << "å¯¼å‡ºæˆåŠŸã€‚\n";
+            else cout << "å¯¼å‡ºå¤±è´¥ï¼šæ— æ³•å†™å…¥æ–‡ä»¶ã€‚\n";
+            } else if (line == "9") {
+            cout << "è¯·è¾“å…¥è¦åŠ è½½çš„æ–‡ä»¶è·¯å¾„ï¼ˆä¾‹å¦‚ data/items.csvï¼‰: ";
+            string path;
+            getline(cin, path);
+            if (loadItemsFromFile(list, path)) {cout << "åŠ è½½æˆåŠŸã€‚\n";
+        }else cout << "åŠ è½½å¤±è´¥ï¼Œè¯·æ£€æŸ¥æ–‡ä»¶è·¯å¾„æˆ–æ ¼å¼ã€‚\n";
+        } else if (line == "10") {
+            cout << "è¯·è¾“å…¥è¦æŸ¥è¯¢çš„ç‰©å“ç¼–å·: ";
+            string id;
+            getline(cin, id);
+            if (findById(list, id) == nullptr) cout << "æœªæ‰¾åˆ°è¯¥ç¼–å·çš„ç‰©å“ã€‚\n";
+            else queryById(list, id);
+        } else if (line == "11") {
+            cout << "è¯·é€‰æ‹©æ’åºæ–¹å¼ï¼ˆ1-å‡åºï¼Œ2-é™åºï¼‰: ";
+            string order;
+            getline(cin, order);
+            if (order == "1") {
+                sortByPrice(list, true);
+                cout << "å·²æŒ‰ä»·æ ¼å‡åºæ’åºã€‚\n";
+            } else if (order == "2") {
+                sortByPrice(list, false);
+                cout << "å·²æŒ‰ä»·æ ¼é™åºæ’åºã€‚\n";
+            } else {
+                cout << "æ— æ•ˆæ’åºæ–¹å¼ã€‚\n";
+            }
+        } else if (line == "12") {
+            printStatistics(list);
+        } else if (line == "13") {
+            cout << "è¯·è¾“å…¥ä¿å­˜æ–‡ä»¶è·¯å¾„ï¼ˆä¾‹å¦‚ data/items.csvï¼‰: ";
+            string path;
+            getline(cin, path);
+            if (saveItemsToFile(list, path)) cout << "ä¿å­˜æˆåŠŸã€‚\n";
+            else cout << "ä¿å­˜å¤±è´¥ï¼Œè¯·æ£€æŸ¥è·¯å¾„ã€‚\n";
+            } else {
+            cout << "æ— æ•ˆé€‰æ‹©ï¼Œè¯·è¾“å…¥ 0-13 çš„æ•°å­—ã€‚\n";
         }
     }
 
     destroyList(list);
-    cout << "ÒÑÍË³öÏµÍ³¡£\n";
+    cout << "å·²é€€å‡ºç³»ç»Ÿã€‚\n";
     return 0;
 }
