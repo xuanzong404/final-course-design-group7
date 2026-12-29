@@ -65,16 +65,16 @@ void showLowStockAlerts(const ItemList& list) {
     collectAndSort(list, alerts);
 
     if (alerts == nullptr) {
-        std::cout << "µ±Ç°Ã»ÓÐ¿â´æÔ¤¾¯ÎïÆ·" << std::endl;
+        std::cout << "å½“å‰æ²¡æœ‰åº“å­˜é¢„è­¦ç‰©å“" << std::endl;
         return;
     }
 
     std::cout << std::left
-              << std::setw(10) << "±àºÅ"
-              << std::setw(20) << "Ãû³Æ"
-              << std::setw(8)  << "¿â´æ"
-              << std::setw(10) << "Ô¤¾¯Öµ"
-              << std::setw(12) << "½¨Òé²¹»õÁ¿" << std::endl;
+              << std::setw(10) << "ç¼–å·"
+              << std::setw(20) << "åç§°"
+              << std::setw(8)  << "åº“å­˜"
+              << std::setw(10) << "é¢„è­¦å€¼"
+              << std::setw(12) << "å»ºè®®è¡¥è´§é‡" << std::endl;
 
     for (AlertNode* p = alerts; p != nullptr; p = p->next) {
         std::cout << std::left
@@ -99,7 +99,7 @@ bool exportLowStockAlerts(const ItemList& list, const std::string& filePath) {
     }
 
     out << "\xEF\xBB\xBF";
-    out << "ÎïÆ·±àºÅ,Ãû³Æ,Àà±ð,µ±Ç°¿â´æ,Ô¤¾¯Öµ,½¨Òé²¹»õÁ¿\r\n";
+    out << "ç‰©å“ç¼–å·,åç§°,ç±»åˆ«,å½“å‰åº“å­˜,é¢„è­¦å€¼,å»ºè®®è¡¥è´§é‡\r\n";
 
     for (AlertNode* p = alerts; p != nullptr; p = p->next) {
         out << p->data.id << ","
