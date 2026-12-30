@@ -43,6 +43,7 @@ bool loadItemsFromFile(ItemList& list, const string& fileName) {
         cout << "表头不对" << endl;
         return false;
     }
+    destroyList(list);
     while (getline(in, line)) {
         if (line == "") continue;
         // 切分 9 个字段
