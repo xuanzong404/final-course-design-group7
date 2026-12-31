@@ -1,3 +1,4 @@
 *.exe
 *.o
 tests/alert_export_test.csv
+tests/low_stock_export.csv
