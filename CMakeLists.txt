@@ -14,3 +14,4 @@ add_executable(campus_market
 )
 
 add_executable(list_test tests/list_test.cpp src/list.cpp)
+add_executable(alert_test tests/alert_test.cpp src/list.cpp src/alert.cpp)
