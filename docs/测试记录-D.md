@@ -1,10 +1,8 @@
-\# 测试记录-D（吴宣恩）
+# 测试记录
 
-
+负责人：吴宣恩
 
 测试环境：Windows / g++ -std=c++17 / 控制台 UTF-8
-
-
 
 | 编号 | 测试项 | 输入/操作 | 预期 | 实际结果 | 结论 |
 
@@ -56,13 +54,13 @@
 
 真实调试问题：
 
-1\. main.cpp 漏 #include "file.h"，导致 loadItemsFromFile/saveItemsToFile 未声明；补上后编译通过。
+1. main.cpp 漏 #include "file.h"，导致 loadItemsFromFile/saveItemsToFile 未声明；补上后编译通过。
 
-2\. Code::Blocks 默认 WINDOWS-936 把 main.cpp 存成 GBK，和 UTF-8 模块混用乱码；统一转 UTF-8 并加 SetConsoleOutputCP(CP\_UTF8)、SetConsoleCP(CP\_UTF8)。
+2. Code::Blocks 默认 WINDOWS-936 把 main.cpp 存成 GBK，和 UTF-8 模块混用乱码；统一转 UTF-8 并加 SetConsoleOutputCP(CP\_UTF8)、SetConsoleCP(CP\_UTF8)。
 
-3\. alert.cpp、alert\_test.cpp 原为 GBK，预警表头乱码；转 UTF-8 后正常。
+3. alert.cpp、alert\_test.cpp 原为 GBK，预警表头乱码；转 UTF-8 后正常。
 
-4\. PowerShell 的 .NET 当前目录问题导致脚本报找不到 src\\main.cpp；改用 Resolve-Path 修复。
+4. PowerShell 的 .NET 当前目录问题导致脚本报找不到 src\\main.cpp；改用 Resolve-Path 修复。
 
-5\. 测试生成的临时 CSV 已删除，避免误提交。
+5. 测试生成的临时 CSV 已删除，避免误提交。
 
